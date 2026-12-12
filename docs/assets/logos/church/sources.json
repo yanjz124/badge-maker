@@ -1,0 +1,712 @@
+[
+ {
+  "code": "eng",
+  "name": "English",
+  "native": "English",
+  "file": "../../church_logo.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALogo_of_the_Church_of_Jesus_Christ_of_Latter-day_Saints.svg",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Logo_of_the_Church_of_Jesus_Christ_of_Latter-day_Saints.svg",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "original SVG, used unchanged (same file as assets/church_logo.svg)"
+ },
+ {
+  "code": "sqi",
+  "name": "Albanian",
+  "native": "Shqip",
+  "file": "sqi.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_sqi.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/LDS_Church_logo_-_sqi.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "amh",
+  "name": "Amharic",
+  "native": "አማርኛ",
+  "file": "amh.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_amh.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/LDS_Church_logo_-_amh.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "hye",
+  "name": "Armenian",
+  "native": "Հայերեն",
+  "file": "hye.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_hye.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/LDS_Church_logo_-_hye.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "aym",
+  "name": "Aymara",
+  "native": "Aymar aru",
+  "file": "aym.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_aym.jpg",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/LDS_Church_logo_-_aym.jpg",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "250px Commons thumbnail"
+ },
+ {
+  "code": "bis",
+  "name": "Bislama",
+  "native": "Bislama",
+  "file": "bis.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_bis.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/01/LDS_Church_logo_-_bis.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "bul",
+  "name": "Bulgarian",
+  "native": "Български",
+  "file": "bul.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_bul.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/LDS_Church_logo_-_bul.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "zhs",
+  "name": "Chinese (Simplified)",
+  "native": "简体中文",
+  "file": "zhs.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_zhs.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/LDS_Church_logo_-_zhs.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "zho",
+  "name": "Chinese (Traditional)",
+  "native": "繁體中文",
+  "file": "zho.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_zho.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/LDS_Church_logo_-_zho.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "chk",
+  "name": "Chuukese",
+  "native": "Chuuk",
+  "file": "chk.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_chk.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/LDS_Church_logo_-_chk.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "hrv",
+  "name": "Croatian",
+  "native": "Hrvatski",
+  "file": "hrv.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_hrv.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/LDS_Church_logo_-_hrv.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "ces",
+  "name": "Czech",
+  "native": "Čeština",
+  "file": "ces.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_ces.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/LDS_Church_logo_-_ces.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "dan",
+  "name": "Danish",
+  "native": "Dansk",
+  "file": "dan.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_dan.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/LDS_Church_logo_-_dan.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "nld",
+  "name": "Dutch",
+  "native": "Nederlands",
+  "file": "nld.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_nld.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/LDS_Church_logo_-_nld.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "est",
+  "name": "Estonian",
+  "native": "Eesti",
+  "file": "est.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_est.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/LDS_Church_logo_-_est.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "fat",
+  "name": "Fante",
+  "native": "Fante",
+  "file": "fat.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_fat.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/LDS_Church_logo_-_fat.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "fij",
+  "name": "Fijian",
+  "native": "Vosa Vakaviti",
+  "file": "fij.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_fij.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/LDS_Church_logo_-_fij.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "fin",
+  "name": "Finnish",
+  "native": "Suomi",
+  "file": "fin.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_fin.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/LDS_Church_logo_-_fin.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "fra",
+  "name": "French",
+  "native": "Français",
+  "file": "fra.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_fra.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/LDS_Church_logo_-_fra.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "kat",
+  "name": "Georgian",
+  "native": "ქართული",
+  "file": "kat.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_kat.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/LDS_Church_logo_-_kat.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "deu",
+  "name": "German",
+  "native": "Deutsch",
+  "file": "deu.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_deu.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/LDS_Church_logo_-_deu.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "ell",
+  "name": "Greek",
+  "native": "Ελληνικά",
+  "file": "ell.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_ell.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/LDS_Church_logo_-_ell.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "grn",
+  "name": "Guarani",
+  "native": "Avañe'ẽ",
+  "file": "grn.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_grn.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/LDS_Church_logo_-_grn.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "hin",
+  "name": "Hindi",
+  "native": "हिन्दी",
+  "file": "hin.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_hin.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/LDS_Church_logo_-_hin.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "330px Commons thumbnail"
+ },
+ {
+  "code": "hmn",
+  "name": "Hmong",
+  "native": "Hmoob",
+  "file": "hmn.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_hmn.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/LDS_Church_logo_-_hmn.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "ilo",
+  "name": "Ilokano",
+  "native": "Ilokano",
+  "file": "ilo.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_ilo.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/LDS_Church_logo_-_ilo.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "ind",
+  "name": "Indonesian",
+  "native": "Bahasa Indonesia",
+  "file": "ind.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_ind.jpg",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/LDS_Church_logo_-_ind.jpg",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "ita",
+  "name": "Italian",
+  "native": "Italiano",
+  "file": "ita.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_ita.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/LDS_Church_logo_-_ita.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "jpn",
+  "name": "Japanese",
+  "native": "日本語",
+  "file": "jpn.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_jpn.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/LDS_Church_logo_-_jpn.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "quc",
+  "name": "K'iche'",
+  "native": "K'iche'",
+  "file": "quc.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_quc.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/LDS_Church_logo_-_quc.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "kaz",
+  "name": "Kazakh",
+  "native": "Қазақ тілі",
+  "file": "kaz.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_kaz.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/LDS_Church_logo_-_kaz.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "khm",
+  "name": "Khmer",
+  "native": "ខ្មែរ",
+  "file": "khm.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_khm.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/LDS_Church_logo_-_khm.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "gil",
+  "name": "Kiribati",
+  "native": "Taetae ni Kiribati",
+  "file": "gil.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_gil.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/LDS_Church_logo_-_gil.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "kor",
+  "name": "Korean",
+  "native": "한국어",
+  "file": "kor.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_kor.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/LDS_Church_logo_-_kor.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "kos",
+  "name": "Kosraean",
+  "native": "Kosrae",
+  "file": "kos.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_kos.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/LDS_Church_logo_-_kos.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "lao",
+  "name": "Lao",
+  "native": "ລາວ",
+  "file": "lao.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_lao.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/LDS_Church_logo_-_lao.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "330px Commons thumbnail"
+ },
+ {
+  "code": "lav",
+  "name": "Latvian",
+  "native": "Latviešu",
+  "file": "lav.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_lav.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/LDS_Church_logo_-_lav.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "lit",
+  "name": "Lithuanian",
+  "native": "Lietuvių",
+  "file": "lit.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_lit.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/55/LDS_Church_logo_-_lit.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "mlg",
+  "name": "Malagasy",
+  "native": "Malagasy",
+  "file": "mlg.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_mlg.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/LDS_Church_logo_-_mlg.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "msa",
+  "name": "Malay",
+  "native": "Bahasa Melayu",
+  "file": "msa.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_msa.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/LDS_Church_logo_-_msa.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "mlt",
+  "name": "Maltese",
+  "native": "Malti",
+  "file": "mlt.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_mlt.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/LDS_Church_logo_-_mlt.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "mdk",
+  "name": "Mangbutu",
+  "native": "Mangbutu",
+  "file": "mdk.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_mdk.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/LDS_Church_logo_-_mdk.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "mon",
+  "name": "Mongolian",
+  "native": "Монгол",
+  "file": "mon.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_mon.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/LDS_Church_logo_-_mon.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "nav",
+  "name": "Navajo",
+  "native": "Diné bizaad",
+  "file": "nav.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_nav.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/LDS_Church_logo_-_nav.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "nor",
+  "name": "Norwegian",
+  "native": "Norsk",
+  "file": "nor.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_nor.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/LDS_Church_logo_-_nor.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "pau",
+  "name": "Palauan",
+  "native": "Palauan",
+  "file": "pau.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_pau.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/LDS_Church_logo_-_pau.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "pap",
+  "name": "Papiamento",
+  "native": "Papiamentu",
+  "file": "pap.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_pap.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/LDS_Church_logo_-_pap.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "330px Commons thumbnail"
+ },
+ {
+  "code": "pol",
+  "name": "Polish",
+  "native": "Polski",
+  "file": "pol.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_pol.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/LDS_Church_logo_-_pol.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "por",
+  "name": "Portuguese",
+  "native": "Português",
+  "file": "por.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDSChurch.svg",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/LDSChurch.svg",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "kek",
+  "name": "Q'eqchi'",
+  "native": "Q'eqchi'",
+  "file": "kek.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_kek.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/LDS_Church_logo_-_kek.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "ron",
+  "name": "Romanian",
+  "native": "Română",
+  "file": "ron.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_ron.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/LDS_Church_logo_-_ron.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "rus",
+  "name": "Russian",
+  "native": "Русский",
+  "file": "rus.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_rus.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/LDS_Church_logo_-_rus.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "srp",
+  "name": "Serbian",
+  "native": "Српски",
+  "file": "srp.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_srp.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/LDS_Church_logo_-_srp.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "sna",
+  "name": "Shona",
+  "native": "chiShona",
+  "file": "sna.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_sna.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/LDS_Church_logo_-_sna.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "slk",
+  "name": "Slovak",
+  "native": "Slovenčina",
+  "file": "slk.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_slk.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/LDS_Church_logo_-_slk.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "slv",
+  "name": "Slovenian",
+  "native": "Slovenščina",
+  "file": "slv.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_slv.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/LDS_Church_logo_-_slv.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "spa",
+  "name": "Spanish",
+  "native": "Español",
+  "file": "spa.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALogo_de_La_Iglesia_de_Jesucristo_de_los_Santos_de_los_%C3%9Altimos_D%C3%ADas.svg",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Logo_de_La_Iglesia_de_Jesucristo_de_los_Santos_de_los_%C3%9Altimos_D%C3%ADas.svg",
+  "license": "Public domain ({{PD-ineligible}})",
+  "traced_from": "original SVG, rasterized and retraced"
+ },
+ {
+  "code": "swe",
+  "name": "Swedish",
+  "native": "Svenska",
+  "file": "swe.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_swe.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/LDS_Church_logo_-_swe.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "tgl",
+  "name": "Tagalog",
+  "native": "Tagalog",
+  "file": "tgl.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_tgl.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/47/LDS_Church_logo_-_tgl.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "tah",
+  "name": "Tahitian",
+  "native": "Reo Tahiti",
+  "file": "tah.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_tah.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/LDS_Church_logo_-_tah.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "330px Commons thumbnail"
+ },
+ {
+  "code": "tel",
+  "name": "Telugu",
+  "native": "తెలుగు",
+  "file": "tel.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_tel.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/LDS_Church_logo_-_tel.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "330px Commons thumbnail"
+ },
+ {
+  "code": "tha",
+  "name": "Thai",
+  "native": "ไทย",
+  "file": "tha.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_tha.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/LDS_Church_logo_-_tha.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "tpi",
+  "name": "Tok Pisin",
+  "native": "Tok Pisin",
+  "file": "tpi.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_tpi.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/LDS_Church_logo_-_tpi.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "tsn",
+  "name": "Tswana",
+  "native": "Setswana",
+  "file": "tsn.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_tsn.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/LDS_Church_logo_-_tsn.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "tur",
+  "name": "Turkish",
+  "native": "Türkçe",
+  "file": "tur.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_tur.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/LDS_Church_logo_-_tur.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "twi",
+  "name": "Twi",
+  "native": "Twi",
+  "file": "twi.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_twi.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/LDS_Church_logo_-_twi.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "ukr",
+  "name": "Ukrainian",
+  "native": "Українська",
+  "file": "ukr.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_ukr.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/LDS_Church_logo_-_ukr.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "vie",
+  "name": "Vietnamese",
+  "native": "Tiếng Việt",
+  "file": "vie.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_vie.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/LDS_Church_logo_-_vie.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "xho",
+  "name": "Xhosa",
+  "native": "isiXhosa",
+  "file": "xho.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_xho.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/LDS_Church_logo_-_xho.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "yap",
+  "name": "Yapese",
+  "native": "Yapese",
+  "file": "yap.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_yap.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/LDS_Church_logo_-_yap.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ },
+ {
+  "code": "zul",
+  "name": "Zulu",
+  "native": "isiZulu",
+  "file": "zul.svg",
+  "source_page": "https://commons.wikimedia.org/wiki/File%3ALDS_Church_logo_-_zul.png",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/LDS_Church_logo_-_zul.png",
+  "license": "Public domain ({{PD-textlogo}}: text logo below the threshold of originality)",
+  "traced_from": "500px Commons thumbnail"
+ }
+]

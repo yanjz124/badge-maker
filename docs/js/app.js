@@ -2,9 +2,9 @@
 // and encodes downloads. All geometry runs locally in the browser.
 import Module from "../vendor/manifold/manifold.js";
 import * as opentype from "../vendor/opentype.mjs";
-import { createBadgeKit, DEFAULTS, layoutPlates, slug } from "./core/badge.js?v=fba6ee0360";
-import { encode, FORMATS, NOTICE, zipFiles } from "./core/export.js?v=fba6ee0360";
-import { hasGlyph } from "./core/outline.js?v=fba6ee0360";
+import { createBadgeKit, DEFAULTS, layoutPlates, slug } from "./core/badge.js?v=9d385c946e";
+import { encode, FORMATS, NOTICE, zipFiles } from "./core/export.js?v=9d385c946e";
+import { hasGlyph } from "./core/outline.js?v=9d385c946e";
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -22,7 +22,7 @@ const FORMAT_NOTES = {
 // UI-only settings (not part of the badge spec) and their defaults.
 const UI_DEFAULTS = {
   mode: "single", line1: "ELDER SMITH", line2: "", batch: "ELDER YAN\nELDER JONES\nSISTER DESAUTELS",
-  perBadge: false, cjk: "ja", font: "600", font1: "", font2: "", logo: "church", color1: "#1a1a1a", color2: "#f0f0f0",
+  perBadge: false, cjk: "ja", font: "600", font1: "", font2: "", logo: "church", logoLang: "eng", color1: "#1a1a1a", color2: "#f0f0f0",
   bed: 256, format: "bambu", view: "front",
 };
 
@@ -74,6 +74,7 @@ function writeForm() {
   if ($("#font").value === "upload" && !assets.uploadedFont) $("#font").value = UI_DEFAULTS.font;
   for (const ls of $$("[data-line-font]")) if ((ls.value === "upload" && !assets.uploadedFont) || ls.selectedIndex < 0) ls.value = "";
   if ($("#logo").value === "upload" && !assets.uploadedLogo) $("#logo").value = UI_DEFAULTS.logo;
+  if ($("#logoLang").selectedIndex < 0) $("#logoLang").value = UI_DEFAULTS.logoLang;
   setMode(state.ui.mode, false);
   setView(state.ui.view, false);
   syncVisibility();
@@ -87,6 +88,7 @@ function syncVisibility() {
   }
   $("#fontFile").hidden = ![$("#font"), $("#font1"), $("#font2")].some((s) => s.value === "upload");
   $("#logoFile").hidden = $("#logo").value !== "upload";
+  $("#logoLangField").hidden = $("#logo").value !== "church";
   $("#formatNote").textContent = FORMAT_NOTES[$("#format").value] || "";
 }
 
@@ -100,6 +102,8 @@ function load() {
   const fromHash = decodeShare(location.hash);
   const src = fromHash || saved;
   if (src) state = { ui: { ...UI_DEFAULTS, ...(src.ui || {}) }, spec: { ...(src.spec || {}) } };
+  // Older saves and links used a separate "church_ja" logo; it is now a language of "church".
+  if (state.ui.logo === "church_ja") { state.ui.logo = "church"; state.ui.logoLang = "jpn"; }
 }
 
 function encodeShare() {
@@ -143,7 +147,7 @@ const FONT_FILES = {
   500: "libre-franklin-500", 600: "libre-franklin-600", 700: "libre-franklin-700",
   n500: "archivo-narrow-500", n600: "archivo-narrow-600",
 };
-const LOGO_FILES = { church: "assets/church_logo.svg", church_ja: "assets/church_logo_ja.svg", skywest: "assets/skywest_logo.svg", republic: "assets/republic_logo.svg", psa: "assets/psa_logo.svg" };
+const LOGO_FILES = { church: "assets/church_logo.svg", skywest: "assets/skywest_logo.svg", republic: "assets/republic_logo.svg", psa: "assets/psa_logo.svg" };
 
 // Noto Sans / Serif families for Japanese, Chinese and Korean, vendored as small
 // unicode-range chunks (vendor/fonts/cjk/<family>/<chunk>.woff, indexed by <family>.json).
@@ -158,7 +162,7 @@ const cjkFamily = (key) => (typeof key === "string" && key.startsWith("cjk:") &&
 
 async function familyIndex(fam) {
   if (!assets.cjkIndex[fam]) {
-    assets.cjkIndex[fam] = fetch(`vendor/fonts/cjk/${fam}.json?v=fba6ee0360`)
+    assets.cjkIndex[fam] = fetch(`vendor/fonts/cjk/${fam}.json?v=9d385c946e`)
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .catch((e) => { delete assets.cjkIndex[fam]; throw e; });
   }
@@ -168,7 +172,7 @@ async function familyIndex(fam) {
 async function chunkFont(fam, name) {
   const key = `${fam}/${name}`;
   if (!assets.fallback[key]) {
-    assets.fallback[key] = fetch(`vendor/fonts/cjk/${key}.woff?v=fba6ee0360`)
+    assets.fallback[key] = fetch(`vendor/fonts/cjk/${key}.woff?v=9d385c946e`)
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
       .then((buf) => opentype.parse(buf))
       .catch((e) => { delete assets.fallback[key]; throw e; });
@@ -197,7 +201,7 @@ async function loadFont(key, texts = []) {
   }
   if (!FONT_FILES[key]) key = UI_DEFAULTS.font;
   if (!assets.fonts[key]) {
-    const buf = await (await fetch(`vendor/fonts/${FONT_FILES[key]}.woff?v=fba6ee0360`)).arrayBuffer();
+    const buf = await (await fetch(`vendor/fonts/${FONT_FILES[key]}.woff?v=9d385c946e`)).arrayBuffer();
     assets.fonts[key] = opentype.parse(buf);
   }
   return assets.fonts[key];
@@ -210,24 +214,28 @@ async function loadFallbackFonts(texts, fonts) {
   }
   if (!missing.size) return { fallbackFonts: [], unsupported: [] };
   const order = CJK_ORDER[state.ui.cjk] || CJK_ORDER.ja;
-  const chunks = []; // [family, chunk] in preference order
   const unsupported = [];
+  const fallbackFonts = [];
+  const loaded = new Set();
+  // Try each family's chunk in preference order. A chunk's unicode-range can list a
+  // character its font lacks (Noto Sans SC lists Hangul it doesn't have), so keep
+  // going to the next family until one really has the glyph.
   for (const ch of missing) {
     const cp = ch.codePointAt(0);
-    let hit = null;
+    let found = fallbackFonts.some((f) => hasGlyph(f, ch));
     for (const fam of order) {
+      if (found) break;
       const c = (await familyIndex(fam)).find(([, r]) => inRanges(cp, r));
-      if (c) { hit = [fam, c[0]]; break; }
+      if (!c || loaded.has(`${fam}/${c[0]}`)) continue;
+      loaded.add(`${fam}/${c[0]}`);
+      const font = await chunkFont(fam, c[0]);
+      fallbackFonts.push(Object.assign(font, { _rank: order.indexOf(fam) }));
+      found = hasGlyph(font, ch);
     }
-    if (!hit) unsupported.push(ch);
-    else if (!chunks.some(([f, n]) => f === hit[0] && n === hit[1])) chunks.push(hit);
+    if (!found) unsupported.push(ch);
   }
-  chunks.sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
-  const fallbackFonts = await Promise.all(chunks.map(([fam, name]) => chunkFont(fam, name)));
-  // A chunk may still lack a character its range lists; report those too.
-  for (const ch of missing) {
-    if (!unsupported.includes(ch) && !fallbackFonts.some((f) => hasGlyph(f, ch))) unsupported.push(ch);
-  }
+  // Earlier families win when several fallback fonts have a character.
+  fallbackFonts.sort((a, b) => a._rank - b._rank);
   return { fallbackFonts, unsupported };
 }
 
@@ -238,13 +246,18 @@ async function currentAssets(texts = []) {
   const chosen = [font, ...lineFonts].flat().filter(Boolean);
   const { fallbackFonts, unsupported } = await loadFallbackFonts(texts, chosen);
   let logoDoc = null;
-  const file = LOGO_FILES[state.ui.logo];
+  let logoKey = state.ui.logo, file = LOGO_FILES[logoKey];
+  // The Church wordmark comes in many languages (assets/logos/church/, see SOURCES.md there).
+  if (logoKey === "church" && state.ui.logoLang && state.ui.logoLang !== "eng" && $(`#logoLang option[value="${state.ui.logoLang}"]`)) {
+    logoKey = `church:${state.ui.logoLang}`;
+    file = `assets/logos/church/${state.ui.logoLang}.svg`;
+  }
   if (file) {
-    if (!assets.logos[state.ui.logo]) {
-      const txt = await (await fetch(`${file}?v=fba6ee0360`)).text();
-      assets.logos[state.ui.logo] = new DOMParser().parseFromString(txt, "image/svg+xml");
+    if (!assets.logos[logoKey]) {
+      const txt = await (await fetch(`${file}?v=9d385c946e`)).text();
+      assets.logos[logoKey] = new DOMParser().parseFromString(txt, "image/svg+xml");
     }
-    logoDoc = assets.logos[state.ui.logo];
+    logoDoc = assets.logos[logoKey];
   } else if (state.ui.logo === "upload") {
     logoDoc = assets.uploadedLogo;
   }
@@ -358,7 +371,7 @@ function drawPreview() {
   if (state.ui.view === "3d") {
     try {
       if (!viewer) {
-        import("./viewer3d.js?v=fba6ee0360").then(({ Viewer }) => {
+        import("./viewer3d.js?v=9d385c946e").then(({ Viewer }) => {
           viewer = new Viewer($("#stage3d"));
           drawPreview();
         }).catch((e) => { $("#stage3d").textContent = `3D preview unavailable: ${e.message}`; });

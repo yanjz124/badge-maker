@@ -70,4 +70,24 @@ const cjk = kit.buildBadge({ line1: cjkText, back: "blank" }, { font, fallbackFo
 const plain = kit.buildBadge({ line1: "ELDER", back: "blank" }, { font, logoDoc: null });
 check(cjk.preview.front.length > plain.preview.front.length + 10 && cjk.body_ok !== false, `CJK name builds (${cjk.preview.front.length} rings)`);
 check(slug("山田", "太郎") === "山田_太郎", "slug keeps CJK letters");
+// Every Church logo language (docs/assets/logos/church) parses and builds.
+{
+  const langs = JSON.parse(readFileSync("docs/assets/logos/church/sources.json", "utf8"));
+  const html = readFileSync("docs/index.html", "utf8");
+  const slow = [];
+  let built = 0;
+  for (const l of langs) {
+    const doc = new DOMParser().parseFromString(readFileSync(`docs/assets/logos/church/${l.file}`, "utf8"), "image/svg+xml");
+    const t = performance.now();
+    let ok = false;
+    try { const b = kit.buildBadge({ line1: "ELDER SMITH" }, { font, logoDoc: doc }); ok = b.report.body_ok !== false && b.inlay.indices.length > 0; } catch (e) { console.log(l.code, e.message); }
+    const ms = performance.now() - t;
+    if (ms > 4000) slow.push(`${l.code} ${ms.toFixed(0)} ms`);
+    if (ok && html.includes(`<option value="${l.code}">`) && l.source_page && l.license) built++;
+    else console.log("FAIL logo", l.code);
+  }
+  check(built === langs.length, `${built}/${langs.length} Church logo languages build, are in the menu and have a source + license`);
+  if (slow.length) console.log("slow logos:", slow.join(", "));
+}
+
 process.exit(fail ? 1 : 0);
