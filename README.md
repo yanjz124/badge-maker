@@ -39,6 +39,12 @@ line 2 can each override the font and height. Built-in logos: the Church wordmar
 SkyWest Airlines, Republic Airways and PSA Airlines (all printed in one color). Users can
 upload their own `.ttf/.otf/.woff` and SVG logo; uploads never leave the browser.
 
+Names can be written in Japanese, Chinese (Simplified or Traditional) or Korean, and in
+Cyrillic or Vietnamese. Any character the chosen font lacks falls back to **Noto Sans**
+(SIL OFL, Bold) from `docs/vendor/fonts/cjk/`. The font is split into small
+unicode-range chunks, so the page only downloads the chunks a name needs. The
+"Chinese / Japanese / Korean" setting picks which regional glyph style Han characters use.
+
 ## What it makes
 
 - **Size:** 3" × 1.75" (76.2 × 44.45 mm), ~2.6 mm thick — parametric.

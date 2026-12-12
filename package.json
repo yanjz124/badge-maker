@@ -12,6 +12,10 @@
   "dependencies": {
     "@fontsource/archivo-narrow": "5.3.0",
     "@fontsource/libre-franklin": "5.3.0",
+    "@fontsource/noto-sans-jp": "5.3.2",
+    "@fontsource/noto-sans-kr": "5.3.2",
+    "@fontsource/noto-sans-sc": "5.3.2",
+    "@fontsource/noto-sans-tc": "5.3.2",
     "@primer/css": "21.5.1",
     "fflate": "0.8.3",
     "manifold-3d": "3.5.4",

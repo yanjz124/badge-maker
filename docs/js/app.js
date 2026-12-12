@@ -2,8 +2,9 @@
 // and encodes downloads. All geometry runs locally in the browser.
 import Module from "../vendor/manifold/manifold.js";
 import * as opentype from "../vendor/opentype.mjs";
-import { createBadgeKit, DEFAULTS, layoutPlates, slug } from "./core/badge.js?v=d3b22fcb31";
-import { encode, FORMATS, NOTICE, zipFiles } from "./core/export.js?v=d3b22fcb31";
+import { createBadgeKit, DEFAULTS, layoutPlates, slug } from "./core/badge.js?v=d540d600a0";
+import { encode, FORMATS, NOTICE, zipFiles } from "./core/export.js?v=d540d600a0";
+import { hasGlyph } from "./core/outline.js?v=d540d600a0";
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -21,12 +22,12 @@ const FORMAT_NOTES = {
 // UI-only settings (not part of the badge spec) and their defaults.
 const UI_DEFAULTS = {
   mode: "single", line1: "ELDER SMITH", line2: "", batch: "ELDER YAN\nELDER JONES\nSISTER DESAUTELS",
-  perBadge: false, font: "600", font1: "", font2: "", logo: "church", color1: "#1a1a1a", color2: "#f0f0f0",
+  perBadge: false, cjk: "ja", font: "600", font1: "", font2: "", logo: "church", color1: "#1a1a1a", color2: "#f0f0f0",
   bed: 256, format: "bambu", view: "front",
 };
 
 let kit = null;
-const assets = { fonts: {}, uploadedFont: null, logos: {}, uploadedLogo: null };
+const assets = { fonts: {}, uploadedFont: null, logos: {}, uploadedLogo: null, fallback: {}, fallbackIndex: null };
 let state = { ui: { ...UI_DEFAULTS }, spec: {} };
 let current = { plates: [], plateIndex: 0, errors: [] };
 let viewer = null;
@@ -151,28 +152,73 @@ async function loadFont(key) {
   }
   if (!FONT_FILES[key]) key = UI_DEFAULTS.font;
   if (!assets.fonts[key]) {
-    const buf = await (await fetch(`vendor/fonts/${FONT_FILES[key]}.woff?v=d3b22fcb31`)).arrayBuffer();
+    const buf = await (await fetch(`vendor/fonts/${FONT_FILES[key]}.woff?v=d540d600a0`)).arrayBuffer();
     assets.fonts[key] = opentype.parse(buf);
   }
   return assets.fonts[key];
 }
 
-async function currentAssets() {
+// Fallback fonts (Noto Sans chunks in vendor/fonts/cjk) for characters the chosen fonts
+// lack. Han characters are drawn differently in Japanese, Chinese and Korean, so the
+// "cjk" setting picks which family is tried first.
+const CJK_ORDER = { ja: ["jp", "sc", "tc", "kr"], sc: ["sc", "tc", "jp", "kr"], tc: ["tc", "sc", "jp", "kr"], ko: ["kr", "jp", "tc", "sc"] };
+const inRanges = (cp, ranges) => ranges.some((r) => (typeof r === "number" ? r === cp : cp >= r[0] && cp <= r[1]));
+
+async function loadFallbackFonts(texts, fonts) {
+  const missing = new Set();
+  for (const t of texts) for (const ch of t || "") {
+    if (!/\s/.test(ch) && !fonts.some((f) => hasGlyph(f, ch))) missing.add(ch);
+  }
+  if (!missing.size) return { fallbackFonts: [], unsupported: [] };
+  if (!assets.fallbackIndex) assets.fallbackIndex = await (await fetch("vendor/fonts/cjk/index.json?v=d540d600a0")).json();
+  const order = CJK_ORDER[state.ui.cjk] || CJK_ORDER.ja;
+  const chunks = []; // [family, chunk] in preference order
+  const unsupported = [];
+  for (const ch of missing) {
+    const cp = ch.codePointAt(0);
+    let hit = null;
+    for (const fam of order) {
+      const c = assets.fallbackIndex[fam].find(([, r]) => inRanges(cp, r));
+      if (c) { hit = [fam, c[0]]; break; }
+    }
+    if (!hit) unsupported.push(ch);
+    else if (!chunks.some(([f, n]) => f === hit[0] && n === hit[1])) chunks.push(hit);
+  }
+  chunks.sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
+  const fallbackFonts = await Promise.all(chunks.map(async ([fam, name]) => {
+    const key = `${fam}/${name}`;
+    if (!assets.fallback[key]) {
+      assets.fallback[key] = fetch(`vendor/fonts/cjk/${key}.woff?v=d540d600a0`)
+        .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
+        .then((buf) => opentype.parse(buf))
+        .catch((e) => { delete assets.fallback[key]; throw e; });
+    }
+    return assets.fallback[key];
+  }));
+  // A chunk may still lack a character its range lists; report those too.
+  for (const ch of missing) {
+    if (!unsupported.includes(ch) && !fallbackFonts.some((f) => hasGlyph(f, ch))) unsupported.push(ch);
+  }
+  return { fallbackFonts, unsupported };
+}
+
+async function currentAssets(texts = []) {
   const font = await loadFont(state.ui.font);
   // Per-line overrides: "" = same as the main font.
   const lineFonts = await Promise.all([state.ui.font1, state.ui.font2].map((f) => (f ? loadFont(f) : null)));
+  const { fallbackFonts, unsupported } = await loadFallbackFonts(texts, [font, ...lineFonts.filter(Boolean)]);
   let logoDoc = null;
   const file = LOGO_FILES[state.ui.logo];
   if (file) {
     if (!assets.logos[state.ui.logo]) {
-      const txt = await (await fetch(`${file}?v=d3b22fcb31`)).text();
+      const txt = await (await fetch(`${file}?v=d540d600a0`)).text();
       assets.logos[state.ui.logo] = new DOMParser().parseFromString(txt, "image/svg+xml");
     }
     logoDoc = assets.logos[state.ui.logo];
   } else if (state.ui.logo === "upload") {
     logoDoc = assets.uploadedLogo;
   }
-  return { font, lineFonts, logoDoc };
+  return { font, lineFonts, fallbackFonts, unsupported, logoDoc };
 }
 
 // ---------- build ----------
@@ -202,7 +248,7 @@ async function rebuild() {
   $("#buildInfo").textContent = list.length > 1 ? `Building 0 / ${list.length}…` : "Building…";
   const errors = [];
   let a;
-  try { a = await currentAssets(); } catch (e) { errors.push(`Could not load the font or logo: ${e.message}`); }
+  try { a = await currentAssets(list.flatMap((e) => [e.line1, e.line2])); } catch (e) { errors.push(`Could not load the font or logo: ${e.message}`); }
   const built = [];
   if (a) {
     for (let i = 0; i < list.length; i++) {
@@ -220,6 +266,7 @@ async function rebuild() {
     }
   }
   if (token !== buildToken) return;
+  if (a && a.unsupported.length) errors.push(`No bundled font has these characters, so they show as boxes: ${a.unsupported.join(" ")}. Upload a font that has them.`);
   current = { plates: layoutPlates(built, { bed: state.ui.bed }), plateIndex: 0, built, errors };
   const ms = Math.round(performance.now() - t0);
   $("#buildInfo").textContent = built.length
@@ -281,7 +328,7 @@ function drawPreview() {
   if (state.ui.view === "3d") {
     try {
       if (!viewer) {
-        import("./viewer3d.js?v=d3b22fcb31").then(({ Viewer }) => {
+        import("./viewer3d.js?v=d540d600a0").then(({ Viewer }) => {
           viewer = new Viewer($("#stage3d"));
           drawPreview();
         }).catch((e) => { $("#stage3d").textContent = `3D preview unavailable: ${e.message}`; });
