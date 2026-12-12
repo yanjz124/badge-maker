@@ -251,22 +251,43 @@ export function svgDocToRings(doc) {
 
 // ---------- fonts ----------
 
-/** Rings for `text` set in an opentype.js Font (kerning applied), y up. */
-export function textToRings(font, text, size = 100) {
-  const path = font.getPath(text, 0, 0, size, { kerning: true });
+/** True if `font` has a real glyph (not .notdef) for the character `ch`. */
+export function hasGlyph(font, ch) {
+  return (font.charToGlyphIndex(ch) || 0) > 0;
+}
+
+/**
+ * Rings for `text`, y up. `fonts` is one opentype.js Font or a list: each character is set
+ * in the first font that has it (the main font, then fallbacks such as CJK chunks), runs
+ * of the same font are kerned together and laid end to end.
+ */
+export function textToRings(fonts, text, size = 100) {
+  const list = (Array.isArray(fonts) ? fonts : [fonts]).filter(Boolean);
+  const runs = [];
+  for (const ch of text) {
+    const font = list.find((f) => hasGlyph(f, ch)) || list[0];
+    const last = runs[runs.length - 1];
+    if (last && last.font === font) last.text += ch;
+    else runs.push({ font, text: ch });
+  }
   const rings = [];
   const step = size / 200;
-  let ring = null, cur = [0, 0];
-  const close = () => { if (ring && ring.length > 2) rings.push(ring); ring = null; };
-  for (const c of path.commands) {
-    switch (c.type) {
-      case "M": close(); cur = [c.x, c.y]; ring = [cur]; break;
-      case "L": cur = [c.x, c.y]; ring.push(cur); break;
-      case "C": cubic(ring, cur, [c.x1, c.y1], [c.x2, c.y2], [c.x, c.y], step); cur = [c.x, c.y]; break;
-      case "Q": quad(ring, cur, [c.x1, c.y1], [c.x, c.y], step); cur = [c.x, c.y]; break;
-      case "Z": close(); break;
+  let x = 0;
+  for (const { font, text: t } of runs) {
+    const path = font.getPath(t, x, 0, size, { kerning: true });
+    x += font.getAdvanceWidth(t, size, { kerning: true });
+    let ring = null, cur = [0, 0];
+    const close = () => { if (ring && ring.length > 2) rings.push(ring); ring = null; };
+    for (const c of path.commands) {
+      switch (c.type) {
+        case "M": close(); cur = [c.x, c.y]; ring = [cur]; break;
+        case "L": cur = [c.x, c.y]; ring.push(cur); break;
+        case "C": cubic(ring, cur, [c.x1, c.y1], [c.x2, c.y2], [c.x, c.y], step); cur = [c.x, c.y]; break;
+        case "Q": quad(ring, cur, [c.x1, c.y1], [c.x, c.y], step); cur = [c.x, c.y]; break;
+        case "Z": close(); break;
+      }
     }
+    close();
   }
-  close();
   return rings.map((r) => r.map(([x, y]) => [x, -y]));
 }

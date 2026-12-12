@@ -6,6 +6,7 @@ import Module from "../docs/vendor/manifold/manifold.js";
 import * as opentype from "../docs/vendor/opentype.mjs";
 import { createBadgeKit, layoutPlates, slug } from "../docs/js/core/badge.js";
 import { encode, FORMATS } from "../docs/js/core/export.js";
+import { hasGlyph } from "../docs/js/core/outline.js";
 
 const wasm = await Module();
 wasm.setup();
@@ -56,4 +57,17 @@ for (const f of Object.keys(FORMATS)) {
 // Single badge with SkyWest-like thin counter check: letters with counters keep their holes.
 const e = kit.buildBadge({ line1: "e o a R", back: "blank", white_core: false }, { font, logoDoc: null });
 check(e.preview.front.length >= 8, `counters preserved (${e.preview.front.length} rings for 'e o a R')`);
+
+// CJK fallback: characters the main font lacks come from the vendored Noto Sans chunks.
+const cjkIndex = JSON.parse(readFileSync("docs/vendor/fonts/cjk/index.json", "utf8"));
+const inR = (cp, rs) => rs.some((r) => (typeof r === "number" ? r === cp : cp >= r[0] && cp <= r[1]));
+const cjkText = "ELDER 山田 やまだ";
+const chunkNames = [...new Set([...cjkText].filter((c) => c.trim() && !hasGlyph(font, c))
+  .map((c) => cjkIndex.jp.find(([, r]) => inR(c.codePointAt(0), r))[0]))];
+const fallbackFonts = chunkNames.map((n) => opentype.parse(readFileSync(`docs/vendor/fonts/cjk/jp/${n}.woff`).buffer.slice(0)));
+check([..."山田やまだ"].every((c) => fallbackFonts.some((f) => hasGlyph(f, c))), `CJK chunks ${chunkNames.join(",")} cover the name`);
+const cjk = kit.buildBadge({ line1: cjkText, back: "blank" }, { font, fallbackFonts, logoDoc: null });
+const plain = kit.buildBadge({ line1: "ELDER", back: "blank" }, { font, logoDoc: null });
+check(cjk.preview.front.length > plain.preview.front.length + 10 && cjk.body_ok !== false, `CJK name builds (${cjk.preview.front.length} rings)`);
+check(slug("山田", "太郎") === "山田_太郎", "slug keeps CJK letters");
 process.exit(fail ? 1 : 0);

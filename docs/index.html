@@ -14,9 +14,9 @@
   <link rel="stylesheet" href="vendor/primer/light.css">
   <link rel="stylesheet" href="vendor/primer/dark.css">
   <link rel="stylesheet" href="vendor/primer/primer.css">
-  <link rel="stylesheet" href="css/app.css?v=d3b22fcb31">
+  <link rel="stylesheet" href="css/app.css?v=d540d600a0">
   <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
-  <script type="module" src="js/app.js?v=d3b22fcb31"></script>
+  <script type="module" src="js/app.js?v=d540d600a0"></script>
 </head>
 <body>
   <header class="Header px-3 py-2">
@@ -123,6 +123,15 @@ SISTER DESAUTELS</textarea>
             <div class="field">
               <label for="logo_scale">Logo size <span class="unit">×</span></label>
               <input class="form-control width-full" type="number" id="logo_scale" data-spec="logo_scale" step="0.05" min="0.3" max="1">
+            </div>
+            <div class="field">
+              <label for="cjk">Chinese / Japanese / Korean</label>
+              <select class="form-select width-full" id="cjk" data-ui="cjk">
+                <option value="ja">Japanese glyphs</option>
+                <option value="sc">Simplified Chinese glyphs</option>
+                <option value="tc">Traditional Chinese glyphs</option>
+                <option value="ko">Korean glyphs</option>
+              </select>
             </div>
           </div>
         </details>
