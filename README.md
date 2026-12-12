@@ -35,9 +35,17 @@ npm run serve           # http://localhost:8080
 The default font is **Libre Franklin** (SIL OFL), an open Franklin Gothic revival —
 Franklin Gothic itself is a commercial font and can't be redistributed. **Archivo
 Narrow** (OFL) is bundled as a condensed option for long names, and line 1 and
-line 2 can each override the font and height. Built-in logos: the Church wordmark (English and Japanese),
+line 2 can each override the font and height. Built-in logos: the Church wordmark,
 SkyWest Airlines, Republic Airways and PSA Airlines (all printed in one color). Users can
 upload their own `.ttf/.otf/.woff` and SVG logo; uploads never leave the browser.
+
+The Church wordmark has a **Logo language** menu with 71 languages (Japanese, Chinese,
+Korean, Thai, Khmer, Hindi, Russian, Spanish and many more). Each one was traced to SVG with
+`tools/trace-logo.sh` (potrace) from the logo files in Wikimedia Commons'
+[Logos of The Church of Jesus Christ of Latter-day Saints](https://commons.wikimedia.org/wiki/Category:Logos_of_The_Church_of_Jesus_Christ_of_Latter-day_Saints)
+category, all tagged public domain there as text logos. The source page and license of every
+file are listed in `docs/assets/logos/church/SOURCES.md` (and `sources.json`). The SVGs also
+work with the Python CLI, e.g. `--logo docs/assets/logos/church/jpn.svg`.
 
 Names can be written in Japanese, Chinese (Simplified or Traditional) or Korean, and in
 Cyrillic or Vietnamese. The Font menu offers **Noto Sans** (gothic) and **Noto Serif**

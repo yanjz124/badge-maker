@@ -14,9 +14,9 @@
   <link rel="stylesheet" href="vendor/primer/light.css">
   <link rel="stylesheet" href="vendor/primer/dark.css">
   <link rel="stylesheet" href="vendor/primer/primer.css">
-  <link rel="stylesheet" href="css/app.css?v=fba6ee0360">
+  <link rel="stylesheet" href="css/app.css?v=9d385c946e">
   <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
-  <script type="module" src="js/app.js?v=fba6ee0360"></script>
+  <script type="module" src="js/app.js?v=9d385c946e"></script>
 </head>
 <body>
   <header class="Header px-3 py-2">
@@ -117,7 +117,6 @@ SISTER DESAUTELS</textarea>
               <label for="logo">Logo</label>
               <select class="form-select width-full" id="logo" data-ui="logo">
                 <option value="church">Church wordmark</option>
-                <option value="church_ja">Church wordmark (Japanese)</option>
                 <option value="skywest">SkyWest Airlines</option>
                 <option value="republic">Republic Airways</option>
                 <option value="psa">PSA Airlines</option>
@@ -125,6 +124,83 @@ SISTER DESAUTELS</textarea>
                 <option value="upload">Upload an SVG…</option>
               </select>
               <input type="file" class="mt-1 f6" id="logoFile" accept=".svg,image/svg+xml" hidden>
+            </div>
+            <div class="field" id="logoLangField">
+              <label for="logoLang">Logo language</label>
+              <select class="form-select width-full" id="logoLang" data-ui="logoLang">
+                <option value="eng">English</option>
+                <option value="sqi">Albanian (Shqip)</option>
+                <option value="amh">Amharic (አማርኛ)</option>
+                <option value="hye">Armenian (Հայերեն)</option>
+                <option value="aym">Aymara (Aymar aru)</option>
+                <option value="bis">Bislama</option>
+                <option value="bul">Bulgarian (Български)</option>
+                <option value="zhs">Chinese (Simplified) (简体中文)</option>
+                <option value="zho">Chinese (Traditional) (繁體中文)</option>
+                <option value="chk">Chuukese (Chuuk)</option>
+                <option value="hrv">Croatian (Hrvatski)</option>
+                <option value="ces">Czech (Čeština)</option>
+                <option value="dan">Danish (Dansk)</option>
+                <option value="nld">Dutch (Nederlands)</option>
+                <option value="est">Estonian (Eesti)</option>
+                <option value="fat">Fante</option>
+                <option value="fij">Fijian (Vosa Vakaviti)</option>
+                <option value="fin">Finnish (Suomi)</option>
+                <option value="fra">French (Français)</option>
+                <option value="kat">Georgian (ქართული)</option>
+                <option value="deu">German (Deutsch)</option>
+                <option value="ell">Greek (Ελληνικά)</option>
+                <option value="grn">Guarani (Avañe&#x27;ẽ)</option>
+                <option value="hin">Hindi (हिन्दी)</option>
+                <option value="hmn">Hmong (Hmoob)</option>
+                <option value="ilo">Ilokano</option>
+                <option value="ind">Indonesian (Bahasa Indonesia)</option>
+                <option value="ita">Italian (Italiano)</option>
+                <option value="jpn">Japanese (日本語)</option>
+                <option value="quc">K&#x27;iche&#x27;</option>
+                <option value="kaz">Kazakh (Қазақ тілі)</option>
+                <option value="khm">Khmer (ខ្មែរ)</option>
+                <option value="gil">Kiribati (Taetae ni Kiribati)</option>
+                <option value="kor">Korean (한국어)</option>
+                <option value="kos">Kosraean (Kosrae)</option>
+                <option value="lao">Lao (ລາວ)</option>
+                <option value="lav">Latvian (Latviešu)</option>
+                <option value="lit">Lithuanian (Lietuvių)</option>
+                <option value="mlg">Malagasy</option>
+                <option value="msa">Malay (Bahasa Melayu)</option>
+                <option value="mlt">Maltese (Malti)</option>
+                <option value="mdk">Mangbutu</option>
+                <option value="mon">Mongolian (Монгол)</option>
+                <option value="nav">Navajo (Diné bizaad)</option>
+                <option value="nor">Norwegian (Norsk)</option>
+                <option value="pau">Palauan</option>
+                <option value="pap">Papiamento (Papiamentu)</option>
+                <option value="pol">Polish (Polski)</option>
+                <option value="por">Portuguese (Português)</option>
+                <option value="kek">Q&#x27;eqchi&#x27;</option>
+                <option value="ron">Romanian (Română)</option>
+                <option value="rus">Russian (Русский)</option>
+                <option value="srp">Serbian (Српски)</option>
+                <option value="sna">Shona (chiShona)</option>
+                <option value="slk">Slovak (Slovenčina)</option>
+                <option value="slv">Slovenian (Slovenščina)</option>
+                <option value="spa">Spanish (Español)</option>
+                <option value="swe">Swedish (Svenska)</option>
+                <option value="tgl">Tagalog</option>
+                <option value="tah">Tahitian (Reo Tahiti)</option>
+                <option value="tel">Telugu (తెలుగు)</option>
+                <option value="tha">Thai (ไทย)</option>
+                <option value="tpi">Tok Pisin</option>
+                <option value="tsn">Tswana (Setswana)</option>
+                <option value="tur">Turkish (Türkçe)</option>
+                <option value="twi">Twi</option>
+                <option value="ukr">Ukrainian (Українська)</option>
+                <option value="vie">Vietnamese (Tiếng Việt)</option>
+                <option value="xho">Xhosa (isiXhosa)</option>
+                <option value="yap">Yapese</option>
+                <option value="zul">Zulu (isiZulu)</option>
+              </select>
+              <p class="note f6 color-fg-muted mt-1">Traced from Wikimedia Commons (public domain text logos). <a href="assets/logos/church/SOURCES.md" target="_blank" rel="noopener">Sources</a></p>
             </div>
             <div class="field">
               <label for="logo_grow">Logo boldness <span class="unit">mm</span></label>

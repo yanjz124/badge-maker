@@ -240,7 +240,10 @@ export function svgDocToRings(doc) {
       if (styleProp(c, "display") === "none" || styleProp(c, "visibility") === "hidden") continue;
       if (tag === "g" || tag === "svg" || tag === "a") { walk(c, cm, fill === "none" || hidden); continue; }
       if (noFill) continue;
-      for (const r of shapeRings(c, step)) {
+      // The step is in viewBox units; scale it into the shape's own units so scaled
+      // groups (e.g. potrace's scale(0.1)) are not sampled 10x finer than needed.
+      const sc = Math.sqrt(Math.abs(cm[0] * cm[3] - cm[1] * cm[2])) || 1;
+      for (const r of shapeRings(c, step / sc)) {
         rings.push(r.map(([x, y]) => [cm[0] * x + cm[2] * y + cm[4], -(cm[1] * x + cm[3] * y + cm[5])]));
       }
     }
