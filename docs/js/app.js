@@ -2,9 +2,9 @@
 // and encodes downloads. All geometry runs locally in the browser.
 import Module from "../vendor/manifold/manifold.js";
 import * as opentype from "../vendor/opentype.mjs";
-import { createBadgeKit, DEFAULTS, layoutPlates, slug } from "./core/badge.js?v=d540d600a0";
-import { encode, FORMATS, NOTICE, zipFiles } from "./core/export.js?v=d540d600a0";
-import { hasGlyph } from "./core/outline.js?v=d540d600a0";
+import { createBadgeKit, DEFAULTS, layoutPlates, slug } from "./core/badge.js?v=fba6ee0360";
+import { encode, FORMATS, NOTICE, zipFiles } from "./core/export.js?v=fba6ee0360";
+import { hasGlyph } from "./core/outline.js?v=fba6ee0360";
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -27,7 +27,7 @@ const UI_DEFAULTS = {
 };
 
 let kit = null;
-const assets = { fonts: {}, uploadedFont: null, logos: {}, uploadedLogo: null, fallback: {}, fallbackIndex: null };
+const assets = { fonts: {}, uploadedFont: null, logos: {}, uploadedLogo: null, fallback: {}, cjkIndex: {} };
 let state = { ui: { ...UI_DEFAULTS }, spec: {} };
 let current = { plates: [], plateIndex: 0, errors: [] };
 let viewer = null;
@@ -145,24 +145,63 @@ const FONT_FILES = {
 };
 const LOGO_FILES = { church: "assets/church_logo.svg", church_ja: "assets/church_logo_ja.svg", skywest: "assets/skywest_logo.svg", republic: "assets/republic_logo.svg", psa: "assets/psa_logo.svg" };
 
-async function loadFont(key) {
+// Noto Sans / Serif families for Japanese, Chinese and Korean, vendored as small
+// unicode-range chunks (vendor/fonts/cjk/<family>/<chunk>.woff, indexed by <family>.json).
+// They can be picked as the main or a line font ("cjk:<family>"), and also act as the
+// fallback for characters the chosen font lacks.
+const CJK_FONTS = ["jp", "sc", "tc", "kr", "serif-jp", "serif-sc", "serif-tc", "serif-kr"];
+// Han characters are drawn differently in Japanese, Chinese and Korean, so the "cjk"
+// setting picks which family the fallback tries first.
+const CJK_ORDER = { ja: ["jp", "sc", "tc", "kr"], sc: ["sc", "tc", "jp", "kr"], tc: ["tc", "sc", "jp", "kr"], ko: ["kr", "jp", "tc", "sc"] };
+const inRanges = (cp, ranges) => ranges.some((r) => (typeof r === "number" ? r === cp : cp >= r[0] && cp <= r[1]));
+const cjkFamily = (key) => (typeof key === "string" && key.startsWith("cjk:") && CJK_FONTS.includes(key.slice(4)) ? key.slice(4) : null);
+
+async function familyIndex(fam) {
+  if (!assets.cjkIndex[fam]) {
+    assets.cjkIndex[fam] = fetch(`vendor/fonts/cjk/${fam}.json?v=fba6ee0360`)
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .catch((e) => { delete assets.cjkIndex[fam]; throw e; });
+  }
+  return assets.cjkIndex[fam];
+}
+
+async function chunkFont(fam, name) {
+  const key = `${fam}/${name}`;
+  if (!assets.fallback[key]) {
+    assets.fallback[key] = fetch(`vendor/fonts/cjk/${key}.woff?v=fba6ee0360`)
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
+      .then((buf) => opentype.parse(buf))
+      .catch((e) => { delete assets.fallback[key]; throw e; });
+  }
+  return assets.fallback[key];
+}
+
+/** The chunks of family `fam` that cover the characters of `texts` (a list of Fonts). */
+async function familyFonts(fam, texts) {
+  const idx = await familyIndex(fam);
+  const names = new Set();
+  for (const t of texts) for (const ch of t || "") {
+    const c = idx.find(([, r]) => inRanges(ch.codePointAt(0), r));
+    if (c) names.add(c[0]);
+  }
+  if (!names.size) names.add(idx.some(([n]) => n === "latin") ? "latin" : idx[idx.length - 1][0]);
+  return Promise.all([...names].map((n) => chunkFont(fam, n)));
+}
+
+async function loadFont(key, texts = []) {
+  const fam = cjkFamily(key);
+  if (fam) return familyFonts(fam, texts);
   if (key === "upload") {
     if (assets.uploadedFont) return assets.uploadedFont;
     key = UI_DEFAULTS.font;
   }
   if (!FONT_FILES[key]) key = UI_DEFAULTS.font;
   if (!assets.fonts[key]) {
-    const buf = await (await fetch(`vendor/fonts/${FONT_FILES[key]}.woff?v=d540d600a0`)).arrayBuffer();
+    const buf = await (await fetch(`vendor/fonts/${FONT_FILES[key]}.woff?v=fba6ee0360`)).arrayBuffer();
     assets.fonts[key] = opentype.parse(buf);
   }
   return assets.fonts[key];
 }
-
-// Fallback fonts (Noto Sans chunks in vendor/fonts/cjk) for characters the chosen fonts
-// lack. Han characters are drawn differently in Japanese, Chinese and Korean, so the
-// "cjk" setting picks which family is tried first.
-const CJK_ORDER = { ja: ["jp", "sc", "tc", "kr"], sc: ["sc", "tc", "jp", "kr"], tc: ["tc", "sc", "jp", "kr"], ko: ["kr", "jp", "tc", "sc"] };
-const inRanges = (cp, ranges) => ranges.some((r) => (typeof r === "number" ? r === cp : cp >= r[0] && cp <= r[1]));
 
 async function loadFallbackFonts(texts, fonts) {
   const missing = new Set();
@@ -170,7 +209,6 @@ async function loadFallbackFonts(texts, fonts) {
     if (!/\s/.test(ch) && !fonts.some((f) => hasGlyph(f, ch))) missing.add(ch);
   }
   if (!missing.size) return { fallbackFonts: [], unsupported: [] };
-  if (!assets.fallbackIndex) assets.fallbackIndex = await (await fetch("vendor/fonts/cjk/index.json?v=d540d600a0")).json();
   const order = CJK_ORDER[state.ui.cjk] || CJK_ORDER.ja;
   const chunks = []; // [family, chunk] in preference order
   const unsupported = [];
@@ -178,23 +216,14 @@ async function loadFallbackFonts(texts, fonts) {
     const cp = ch.codePointAt(0);
     let hit = null;
     for (const fam of order) {
-      const c = assets.fallbackIndex[fam].find(([, r]) => inRanges(cp, r));
+      const c = (await familyIndex(fam)).find(([, r]) => inRanges(cp, r));
       if (c) { hit = [fam, c[0]]; break; }
     }
     if (!hit) unsupported.push(ch);
     else if (!chunks.some(([f, n]) => f === hit[0] && n === hit[1])) chunks.push(hit);
   }
   chunks.sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
-  const fallbackFonts = await Promise.all(chunks.map(async ([fam, name]) => {
-    const key = `${fam}/${name}`;
-    if (!assets.fallback[key]) {
-      assets.fallback[key] = fetch(`vendor/fonts/cjk/${key}.woff?v=d540d600a0`)
-        .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
-        .then((buf) => opentype.parse(buf))
-        .catch((e) => { delete assets.fallback[key]; throw e; });
-    }
-    return assets.fallback[key];
-  }));
+  const fallbackFonts = await Promise.all(chunks.map(([fam, name]) => chunkFont(fam, name)));
   // A chunk may still lack a character its range lists; report those too.
   for (const ch of missing) {
     if (!unsupported.includes(ch) && !fallbackFonts.some((f) => hasGlyph(f, ch))) unsupported.push(ch);
@@ -203,15 +232,16 @@ async function loadFallbackFonts(texts, fonts) {
 }
 
 async function currentAssets(texts = []) {
-  const font = await loadFont(state.ui.font);
+  const font = await loadFont(state.ui.font, texts);
   // Per-line overrides: "" = same as the main font.
-  const lineFonts = await Promise.all([state.ui.font1, state.ui.font2].map((f) => (f ? loadFont(f) : null)));
-  const { fallbackFonts, unsupported } = await loadFallbackFonts(texts, [font, ...lineFonts.filter(Boolean)]);
+  const lineFonts = await Promise.all([state.ui.font1, state.ui.font2].map((f) => (f ? loadFont(f, texts) : null)));
+  const chosen = [font, ...lineFonts].flat().filter(Boolean);
+  const { fallbackFonts, unsupported } = await loadFallbackFonts(texts, chosen);
   let logoDoc = null;
   const file = LOGO_FILES[state.ui.logo];
   if (file) {
     if (!assets.logos[state.ui.logo]) {
-      const txt = await (await fetch(`${file}?v=d540d600a0`)).text();
+      const txt = await (await fetch(`${file}?v=fba6ee0360`)).text();
       assets.logos[state.ui.logo] = new DOMParser().parseFromString(txt, "image/svg+xml");
     }
     logoDoc = assets.logos[state.ui.logo];
@@ -328,7 +358,7 @@ function drawPreview() {
   if (state.ui.view === "3d") {
     try {
       if (!viewer) {
-        import("./viewer3d.js?v=d540d600a0").then(({ Viewer }) => {
+        import("./viewer3d.js?v=fba6ee0360").then(({ Viewer }) => {
           viewer = new Viewer($("#stage3d"));
           drawPreview();
         }).catch((e) => { $("#stage3d").textContent = `3D preview unavailable: ${e.message}`; });

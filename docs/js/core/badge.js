@@ -5,7 +5,7 @@
 // object is freed before returning: callers get plain typed arrays, which keeps repeated
 // live-preview builds from leaking WebAssembly memory.
 
-import { svgDocToRings, textToRings } from "./outline.js?v=d540d600a0";
+import { svgDocToRings, textToRings } from "./outline.js?v=fba6ee0360";
 
 export const MM_PER_INCH = 25.4;
 
@@ -135,7 +135,7 @@ export function createBadgeKit(wasm) {
 
   /**
    * The white artwork outline (text lines + logo) as a CrossSection owned by `k`.
-   * assets = { font: opentype.Font, lineFonts?: [Font|null, Font|null], fallbackFonts?: Font[],
+   * assets = { font: Font|Font[], lineFonts?: [Font|Font[]|null, Font|Font[]|null], fallbackFonts?: Font[],
    *   logoDoc: XML Document | null }. fallbackFonts supply characters the line's font lacks.
    */
   function frontSection(k, spec, assets, report) {
@@ -162,7 +162,7 @@ export function createBadgeKit(wasm) {
       let y = cy + (block * f) / 2;
       for (const l of lines) {
         const th = l.h * f;
-        const rings = textToRings([l.font, ...(assets.fallbackFonts || [])], l.text);
+        const rings = textToRings([l.font, assets.fallbackFonts || []].flat(2), l.text);
         if (rings.length) {
           const cs = k(new CrossSection(rings, "NonZero"));
           const [x0, y0, x1, y1] = box(cs);

@@ -40,10 +40,12 @@ SkyWest Airlines, Republic Airways and PSA Airlines (all printed in one color). 
 upload their own `.ttf/.otf/.woff` and SVG logo; uploads never leave the browser.
 
 Names can be written in Japanese, Chinese (Simplified or Traditional) or Korean, and in
-Cyrillic or Vietnamese. Any character the chosen font lacks falls back to **Noto Sans**
-(SIL OFL, Bold) from `docs/vendor/fonts/cjk/`. The font is split into small
-unicode-range chunks, so the page only downloads the chunks a name needs. The
-"Chinese / Japanese / Korean" setting picks which regional glyph style Han characters use.
+Cyrillic or Vietnamese. The Font menu offers **Noto Sans** (gothic) and **Noto Serif**
+(mincho/song/batang) in Bold for each of those languages (SIL OFL, in `docs/vendor/fonts/cjk/`).
+Any character the chosen font lacks falls back to Noto Sans; the "Chinese / Japanese /
+Korean" setting picks which regional glyph style that fallback uses for Han characters.
+The fonts are split into small unicode-range chunks, so the page only downloads the
+chunks a name needs.
 
 ## What it makes
 
