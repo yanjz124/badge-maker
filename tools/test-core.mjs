@@ -59,7 +59,7 @@ const e = kit.buildBadge({ line1: "e o a R", back: "blank", white_core: false },
 check(e.preview.front.length >= 8, `counters preserved (${e.preview.front.length} rings for 'e o a R')`);
 
 // CJK fallback: characters the main font lacks come from the vendored Noto Sans chunks.
-const cjkIndex = JSON.parse(readFileSync("docs/vendor/fonts/cjk/index.json", "utf8"));
+const cjkIndex = { jp: JSON.parse(readFileSync("docs/vendor/fonts/cjk/jp.json", "utf8")) };
 const inR = (cp, rs) => rs.some((r) => (typeof r === "number" ? r === cp : cp >= r[0] && cp <= r[1]));
 const cjkText = "ELDER 山田 やまだ";
 const chunkNames = [...new Set([...cjkText].filter((c) => c.trim() && !hasGlyph(font, c))

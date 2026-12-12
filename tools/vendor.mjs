@@ -2,6 +2,41 @@
 // site is fully static (no CDN at runtime). Run after `npm install`: `npm run vendor`.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import zlib from "node:zlib";
+
+// opentype.js's built-in inflate rejects a few of fontsource's WOFF chunks ("Data error")
+// that zlib reads fine, so the CJK chunks are re-compressed with zlib on the way in.
+function repackWoff(buf) {
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  const n = dv.getUint16(12);
+  const tables = [];
+  for (let i = 0; i < n; i++) {
+    const o = 44 + i * 20;
+    const off = dv.getUint32(o + 4), comp = dv.getUint32(o + 8), orig = dv.getUint32(o + 12);
+    let raw = buf.subarray(off, off + comp);
+    if (comp < orig) raw = zlib.inflateSync(raw);
+    const z = zlib.deflateSync(raw, { level: 9 });
+    tables.push({ tag: dv.getUint32(o), cks: dv.getUint32(o + 16), orig, data: z.length < orig ? z : raw });
+  }
+  const pad = (x) => (x + 3) & ~3;
+  let size = 44 + n * 20;
+  for (const t of tables) size = pad(size) + t.data.length;
+  const out = Buffer.alloc(pad(size));
+  const w = new DataView(out.buffer, out.byteOffset, out.byteLength);
+  buf.copy(out, 0, 0, 44); // header: signature, flavor, numTables, sfnt size, version
+  w.setUint32(8, out.length);
+  for (let i = 0; i < 5; i++) w.setUint32(24 + i * 4, 0); // no metadata or private block
+  let at = 44 + n * 20;
+  tables.forEach((t, i) => {
+    at = pad(at);
+    const o = 44 + i * 20;
+    w.setUint32(o, t.tag); w.setUint32(o + 4, at); w.setUint32(o + 8, t.data.length);
+    w.setUint32(o + 12, t.orig); w.setUint32(o + 16, t.cks);
+    out.set(t.data, at);
+    at += t.data.length;
+  });
+  return out;
+}
 
 const NM = "node_modules", OUT = "docs/vendor";
 const files = {
@@ -38,8 +73,13 @@ for (const w of [500, 600]) {
 }
 // Fallback fonts for characters the main font lacks (Japanese, Chinese, Korean, Cyrillic,
 // Vietnamese...): Noto Sans in fontsource's small unicode-range chunks, so the page only
-// downloads the chunks a name needs. cjk/index.json maps each chunk to its code points.
-const CJK = { jp: "noto-sans-jp", sc: "noto-sans-sc", tc: "noto-sans-tc", kr: "noto-sans-kr" };
+// downloads the chunks a name needs.
+// Also selectable as main fonts (Sans = gothic, Serif = mincho/song). Each family gets
+// cjk/<family>.json mapping each chunk to its code points.
+const CJK = {
+  jp: "noto-sans-jp", sc: "noto-sans-sc", tc: "noto-sans-tc", kr: "noto-sans-kr",
+  "serif-jp": "noto-serif-jp", "serif-sc": "noto-serif-sc", "serif-tc": "noto-serif-tc", "serif-kr": "noto-serif-kr",
+};
 const CJK_WEIGHT = 700;
 const cjkIndex = {};
 for (const [fam, pkg] of Object.entries(CJK)) {
@@ -55,9 +95,10 @@ rmSync(OUT, { recursive: true, force: true });
 for (const [dst, src] of Object.entries(files)) {
   const to = join(OUT, dst);
   mkdirSync(dirname(to), { recursive: true });
-  cpSync(join(NM, src), to);
+  if (dst.startsWith("fonts/cjk/")) writeFileSync(to, repackWoff(readFileSync(join(NM, src))));
+  else cpSync(join(NM, src), to);
 }
-writeFileSync(join(OUT, "fonts/cjk/index.json"), JSON.stringify(cjkIndex));
+for (const [fam, idx] of Object.entries(cjkIndex)) writeFileSync(join(OUT, `fonts/cjk/${fam}.json`), JSON.stringify(idx));
 const licenses = Object.keys(files).filter((f) => f.startsWith("LICENSES/")).map((f) => f.slice(9));
 writeFileSync(join(OUT, "LICENSES/index.html"), `<!doctype html><meta charset="utf-8"><title>Third-party licenses</title>
 <body style="font-family:system-ui,sans-serif;max-width:40em;margin:2em auto;padding:0 16px">
