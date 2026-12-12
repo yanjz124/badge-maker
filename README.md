@@ -35,7 +35,7 @@ npm run serve           # http://localhost:8080
 The default font is **Libre Franklin** (SIL OFL), an open Franklin Gothic revival —
 Franklin Gothic itself is a commercial font and can't be redistributed. **Archivo
 Narrow** (OFL) is bundled as a condensed option for long names, and line 1 and
-line 2 can each override the font and height. Built-in logos: the Church wordmark,
+line 2 can each override the font and height. Built-in logos: the Church wordmark (English and Japanese),
 SkyWest Airlines, Republic Airways and PSA Airlines (all printed in one color). Users can
 upload their own `.ttf/.otf/.woff` and SVG logo; uploads never leave the browser.
 

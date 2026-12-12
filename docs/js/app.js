@@ -2,8 +2,8 @@
 // and encodes downloads. All geometry runs locally in the browser.
 import Module from "../vendor/manifold/manifold.js";
 import * as opentype from "../vendor/opentype.mjs";
-import { createBadgeKit, DEFAULTS, layoutPlates, slug } from "./core/badge.js?v=33b12dcec7";
-import { encode, FORMATS, NOTICE, zipFiles } from "./core/export.js?v=33b12dcec7";
+import { createBadgeKit, DEFAULTS, layoutPlates, slug } from "./core/badge.js?v=d3b22fcb31";
+import { encode, FORMATS, NOTICE, zipFiles } from "./core/export.js?v=d3b22fcb31";
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -142,7 +142,7 @@ const FONT_FILES = {
   500: "libre-franklin-500", 600: "libre-franklin-600", 700: "libre-franklin-700",
   n500: "archivo-narrow-500", n600: "archivo-narrow-600",
 };
-const LOGO_FILES = { church: "assets/church_logo.svg", skywest: "assets/skywest_logo.svg", republic: "assets/republic_logo.svg", psa: "assets/psa_logo.svg" };
+const LOGO_FILES = { church: "assets/church_logo.svg", church_ja: "assets/church_logo_ja.svg", skywest: "assets/skywest_logo.svg", republic: "assets/republic_logo.svg", psa: "assets/psa_logo.svg" };
 
 async function loadFont(key) {
   if (key === "upload") {
@@ -151,7 +151,7 @@ async function loadFont(key) {
   }
   if (!FONT_FILES[key]) key = UI_DEFAULTS.font;
   if (!assets.fonts[key]) {
-    const buf = await (await fetch(`vendor/fonts/${FONT_FILES[key]}.woff?v=33b12dcec7`)).arrayBuffer();
+    const buf = await (await fetch(`vendor/fonts/${FONT_FILES[key]}.woff?v=d3b22fcb31`)).arrayBuffer();
     assets.fonts[key] = opentype.parse(buf);
   }
   return assets.fonts[key];
@@ -165,7 +165,7 @@ async function currentAssets() {
   const file = LOGO_FILES[state.ui.logo];
   if (file) {
     if (!assets.logos[state.ui.logo]) {
-      const txt = await (await fetch(`${file}?v=33b12dcec7`)).text();
+      const txt = await (await fetch(`${file}?v=d3b22fcb31`)).text();
       assets.logos[state.ui.logo] = new DOMParser().parseFromString(txt, "image/svg+xml");
     }
     logoDoc = assets.logos[state.ui.logo];
@@ -281,7 +281,7 @@ function drawPreview() {
   if (state.ui.view === "3d") {
     try {
       if (!viewer) {
-        import("./viewer3d.js?v=33b12dcec7").then(({ Viewer }) => {
+        import("./viewer3d.js?v=d3b22fcb31").then(({ Viewer }) => {
           viewer = new Viewer($("#stage3d"));
           drawPreview();
         }).catch((e) => { $("#stage3d").textContent = `3D preview unavailable: ${e.message}`; });
